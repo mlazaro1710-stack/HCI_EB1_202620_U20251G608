@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Conecta-Salud: ubica clínicas cercanas, gestiona sedes médicas asignadas y coordina médicos y pacientes desde una sola app." />
+  <title>Conecta-Salud — Ubica tus clínicas y gestiona tu salud</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Contenedor de Notificaciones Push (Recuperación de errores y avisos) -->
+  <div id="push-container" class="push-container" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Navegación principal (Celeste 30% secundario) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Conecta-Salud Inicio">
+        <span class="logo-icon" aria-hidden="true">+</span>
+        <span>Conecta-Salud</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+
+      <nav id="nav-menu" class="nav-menu" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#demo-interactiva" class="nav-link">Probar app</a></li>
+          <li><a href="#perfiles" class="nav-link">Funciones por perfil</a></li>
+          <li><a href="#contacto" class="btn btn-accent btn-sm">Solicitar acceso</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- Sección Hero (Landing Page) -->
+    <section class="hero">
+      <div class="container hero-content">
+        <span class="badge">App integral para pacientes, médicos y clínicas</span>
+        <h1>Ubica tu clínica y conecta tu salud de forma práctica</h1>
+        <p class="hero-subtitle">
+          <strong>Conecta-Salud</strong> permite a los pacientes encontrar centros clínicos cercanos al instante, a los médicos mapear sus clínicas asignadas y a las clínicas administrar su equipo y pacientes con total claridad.
+        </p>
+        <div class="hero-actions">
+          <a href="#demo-interactiva" class="btn btn-accent">Probar funciones interactivas</a>
+          <a href="#perfiles" class="btn btn-secondary">Ver ecosistema completo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Interactiva basada en los 3 Wireframes -->
+    <section id="demo-interactiva" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Explora las pantallas de Conecta-Salud</h2>
+          <p>Selecciona un perfil para probar el buscador, el mapa y el directorio. Si una búsqueda no existe, te avisaremos al instante para que puedas intentarlo de nuevo.</p>
+        </div>
+
+        <!-- Pestañas de perfil -->
+        <div class="role-tabs" role="tablist" aria-label="Perfiles de usuario de Conecta-Salud">
+          <button
+            type="button"
+            class="role-tab is-active"
+            role="tab"
+            id="tab-pacientes"
+            aria-selected="true"
+            aria-controls="panel-pacientes"
+            data-target="panel-pacientes"
+          >
+            👤 Pacientes <span class="tab-tag">Principal</span>
+          </button>
+          <button
+            type="button"
+            class="role-tab"
+            role="tab"
+            id="tab-medicos"
+            aria-selected="false"
+            aria-controls="panel-medicos"
+            data-target="panel-medicos"
+          >
+            🩺 Médicos
+          </button>
+          <button
+            type="button"
+            class="role-tab"
+            role="tab"
+            id="tab-clinicas"
+            aria-selected="false"
+            aria-controls="panel-clinicas"
+            data-target="panel-clinicas"
+          >
+            🏥 Clínicas
+          </button>
+        </div>
+
+        <!-- =====================================================
+             PANEL 1: PACIENTES (Centros clínicos cercanos - Wireframe 1)
+             ===================================================== -->
+        <div id="panel-pacientes" class="app-shell" role="tabpanel" aria-labelledby="tab-pacientes">
+          <div class="app-topbar">
+            <button type="button" class="icon-btn" id="patient-home-btn" aria-label="Restablecer vista de clínicas" title="Inicio / Restablecer">
+              🏠
+            </button>
+
+            <form id="patient-search-form" class="search-form">
+              <label for="patient-search" class="sr-only">Buscar clínica cercana</label>
+              <input
+                type="search"
+                id="patient-search"
+                placeholder="Buscar clínica, distrito o especialidad..."
+                autocomplete="off"
+              />
+              <button type="submit" class="btn-search-inline" aria-label="Buscar clínica">Buscar</button>
+            </form>
+
+            <!-- Botón Rojo con Estrella Blanca (Chatbot a futuro) -->
+            <button
+              type="button"
+              class="btn-chatbot"
+              title="Asistente Chatbot (Función a futuro)"
+              aria-label="Abrir Chatbot de Conecta-Salud"
+            >
+              <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+            </button>
+
+            <button type="button" class="icon-btn" id="patient-settings-btn" aria-label="Filtros y opciones" title="Ajustes">
+              ⚙️
+            </button>
+          </div>
+
+          <div id="patient-settings-panel" class="settings-bar" hidden>
+            <label class="checkbox-label">
+              <input type="checkbox" id="patient-open-only" />
+              Mostrar solo clínicas abiertas ahora
+            </label>
+            <button type="button" class="btn btn-secondary btn-sm" id="patient-locate-btn">
+              📍 Centrar en mi ubicación
+            </button>
+          </div>
+
+          <div id="patient-empty" class="inline-feedback" role="alert" hidden>
+            <p>La clínica buscada no existe. Intenta con otro nombre o restablece la vista.</p>
+            <button type="button" class="btn btn-accent btn-sm" id="patient-reset-filter">
+              Mostrar todas las clínicas
+            </button>
+          </div>
+
+          <!-- Mapa interactivo (Wireframe 1) -->
+          <div class="map-canvas" id="patient-map" aria-label="Mapa de centros clínicos cercanos">
+            <div class="map-grid" aria-hidden="true"></div>
+            <div class="map-road road-h1" aria-hidden="true"></div>
+            <div class="map-road road-h2" aria-hidden="true"></div>
+            <div class="map-road road-v1" aria-hidden="true"></div>
+            <div class="map-road road-v2" aria-hidden="true"></div>
+
+            <div class="user-pin" style="top: 52%; left: 48%;" title="Tu ubicación actual">
+              <span class="user-pin-pulse"></span>
+              <span class="pin-label">Tú</span>
+            </div>
+
+            <div id="patient-map-pins"></div>
+          </div>
+
+          <!-- Tarjeta inferior de detalle de clínica (Wireframe 1) -->
+          <div id="patient-clinic-card" class="clinic-detail-card" aria-live="polite">
+            <div class="clinic-detail-left">
+              <div class="clinic-avatar" aria-hidden="true">🏥</div>
+              <div class="clinic-info">
+                <div class="clinic-title-row">
+                  <h3 id="p-clinic-name">Clínica San Gabriel</h3>
+                  <span id="p-clinic-status" class="status-pill status-open">Abierto ahora</span>
+                </div>
+                <p id="p-clinic-hours" class="clinic-meta">🕒 Lun - Dom: 07:00 - 22:00</p>
+                <p id="p-clinic-address" class="clinic-meta">📍 Av. La Marina 2955, San Miguel (a 0.8 km)</p>
+              </div>
+            </div>
+            <div class="clinic-detail-actions">
+              <button type="button" class="action-circle" id="p-route-btn" aria-label="Ver ruta hacia esta clínica" title="Cómo llegar">
+                🧭
+              </button>
+              <button type="button" class="action-circle" id="p-call-btn" aria-label="Llamar a esta clínica" title="Llamar">
+                📞
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             PANEL 2: MÉDICOS (Listado y mapa de clínicas asignadas - Wireframe 2)
+             ===================================================== -->
+        <div id="panel-medicos" class="app-shell" role="tabpanel" aria-labelledby="tab-medicos" hidden>
+          <div class="app-topbar">
+            <button type="button" class="icon-btn" id="doctor-home-btn" aria-label="Restablecer lista de clínicas asignadas" title="Inicio / Restablecer">
+              🏠
+            </button>
+
+            <form id="doctor-search-form" class="search-form">
+              <label for="doctor-search" class="sr-only">Buscar clínica asignada</label>
+              <input
+                type="search"
+                id="doctor-search"
+                placeholder="Buscar clínica asignada o turno..."
+                autocomplete="off"
+              />
+              <button type="submit" class="btn-search-inline" aria-label="Buscar clínica asignada">Buscar</button>
+            </form>
+
+            <!-- Botón Rojo con Estrella Blanca (Chatbot a futuro) -->
+            <button
+              type="button"
+              class="btn-chatbot"
+              title="Asistente Chatbot (Función a futuro)"
+              aria-label="Abrir Chatbot de Conecta-Salud"
+            >
+              <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+            </button>
+
+            <button type="button" class="icon-btn" id="doctor-settings-btn" aria-label="Resumen de turnos" title="Ajustes">
+              ⚙️
+            </button>
+          </div>
+
+          <div id="doctor-empty" class="inline-feedback" role="alert" hidden>
+            <p>La clínica asignada buscada no existe. Busca otra sede o restablece tu lista.</p>
+            <button type="button" class="btn btn-accent btn-sm" id="doctor-reset-filter">
+              Ver todas mis clínicas
+            </button>
+          </div>
+
+          <div class="assigned-list-wrapper">
+            <p class="panel-caption">Selecciona una clínica asignada para ubicarla en el mapa inferior:</p>
+            <ul id="doctor-clinics-list" class="assigned-clinics-list" aria-label="Clínicas asignadas al médico"></ul>
+          </div>
+
+          <div class="map-canvas map-canvas-sm" id="doctor-map" aria-label="Mapa de la clínica asignada seleccionada">
+            <div class="map-grid" aria-hidden="true"></div>
+            <div class="map-road road-h1" aria-hidden="true"></div>
+            <div class="map-road road-v1" aria-hidden="true"></div>
+            <div class="map-road road-v2" aria-hidden="true"></div>
+
+            <div id="doctor-map-pin-container"></div>
+
+            <div class="map-floating-info" id="doctor-map-banner" aria-live="polite">
+              <strong id="d-selected-name">Clínica San Gabriel</strong>
+              <span id="d-selected-address">Av. La Marina 2955, San Miguel</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             PANEL 3: CLÍNICAS (Médicos con pacientes asignados - Wireframe 3)
+             ===================================================== -->
+        <div id="panel-clinicas" class="app-shell" role="tabpanel" aria-labelledby="tab-clinicas" hidden>
+          <div class="app-topbar">
+            <button type="button" class="icon-btn" id="clinic-home-btn" aria-label="Restablecer directorio de médicos" title="Inicio / Restablecer">
+              🏠
+            </button>
+
+            <form id="clinic-search-form" class="search-form">
+              <label for="clinic-search" class="sr-only">Buscar médico, especialidad o paciente</label>
+              <input
+                type="search"
+                id="clinic-search"
+                placeholder="Buscar médico, especialidad o paciente..."
+                autocomplete="off"
+              />
+              <button type="submit" class="btn-search-inline" aria-label="Buscar en directorio">Buscar</button>
+            </form>
+
+            <!-- Botón Rojo con Estrella Blanca (Chatbot a futuro) -->
+            <button
+              type="button"
+              class="btn-chatbot"
+              title="Asistente Chatbot (Función a futuro)"
+              aria-label="Abrir Chatbot de Conecta-Salud"
+            >
+              <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+            </button>
+
+            <button type="button" class="icon-btn" id="clinic-expand-all-btn" aria-label="Expandir o contraer todos" title="Expandir / Contraer todos">
+              ⚙️
+            </button>
+          </div>
+
+          <div id="clinic-empty" class="inline-feedback" role="alert" hidden>
+            <p>El médico o paciente buscado no existe. Intenta con otro nombre.</p>
+            <button type="button" class="btn btn-accent btn-sm" id="clinic-reset-filter">
+              Limpiar búsqueda
+            </button>
+          </div>
+
+          <div class="directory-wrapper">
+            <p class="panel-caption">Haz clic en un médico para desplegar sus pacientes asignados:</p>
+            <div id="clinic-doctors-accordion" class="accordion-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Informativa: Todas las funciones por perfil -->
+    <section id="perfiles" class="section section-celeste">
+      <div class="container">
+        <div class="section-header">
+          <h2>Todo lo que ofrece Conecta-Salud</h2>
+          <p>Diseñado alrededor de las necesidades reales de pacientes, médicos y clínicas.</p>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Pacientes -->
+          <article class="card card-featured">
+            <div class="card-badge">Público principal</div>
+            <div class="card-icon" aria-hidden="true">👤</div>
+            <h3>Para Pacientes</h3>
+            <ul class="feature-list">
+              <li>
+                <strong>Ubicación de centros clínicos cercanos:</strong> encuentra clínicas cerca de ti con horarios, dirección y contacto directo (disponible en la demo superior).
+              </li>
+              <li>
+                <strong>Resumen sencillo de reportes médicos:</strong> interpreta resultados e informes clínicos en un lenguaje claro y comprensible.
+              </li>
+              <li>
+                <strong>Cuestionarios "¿Cómo te sientes?" con transparencia:</strong> brindan retroalimentación útil al paciente y explican el porqué y para qué se recopila cada dato.
+              </li>
+            </ul>
+          </article>
+
+          <!-- Médicos -->
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🩺</div>
+            <h3>Para Médicos</h3>
+            <ul class="feature-list">
+              <li>
+                <strong>Listado y mapeo de clínicas asignadas:</strong> consulta tus sedes, horarios y ubicación exacta en segundos (disponible en la demo superior).
+              </li>
+              <li>
+                <strong>Automatización y análisis de reportes médicos:</strong> organiza y analiza los reportes de cada paciente para facilitar el seguimiento clínico.
+              </li>
+              <li>
+                <strong>Mensajería médico-paciente:</strong> canal directo y ordenado para mantener una comunicación continua y segura.
+              </li>
+            </ul>
+          </article>
+
+          <!-- Clínicas -->
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🏥</div>
+            <h3>Para Clínicas</h3>
+            <ul class="feature-list">
+              <li>
+                <strong>Listado de médicos con pacientes asignados:</strong> visualiza la distribución de pacientes por especialista de forma práctica (disponible en la demo superior).
+              </li>
+              <li>
+                <strong>Stock actual de medicamentos:</strong> monitorea en tiempo real la disponibilidad de cada medicamento dentro de la clínica.
+              </li>
+              <li>
+                <strong>Estado de cuentas de redes sociales:</strong> verifica el estado y actividad de los canales oficiales de la clínica desde un solo lugar.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario de acceso (Landing Page CTA) -->
+    <section id="contacto" class="section">
+      <div class="container form-container">
+        <div class="section-header">
+          <h2>Solicita acceso a Conecta-Salud</h2>
+          <p>Completa el formulario para recibir la app. Tu avance se guarda automáticamente para evitar pérdidas.</p>
+        </div>
+
+        <div id="error-summary" class="alert alert-error" role="alert" tabindex="-1" hidden>
+          <h3>Por favor, corrige estos campos antes de enviar:</h3>
+          <ul id="error-summary-list"></ul>
+        </div>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="nombre">Nombre completo <span class="required-mark" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              autocomplete="name"
+              placeholder="Ej. Ana Torres"
+              required
+              aria-describedby="nombre-error"
+            />
+            <p id="nombre-error" class="field-error" role="alert"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Correo electrónico <span class="required-mark" aria-hidden="true">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              placeholder="Ej. ana@correo.com"
+              required
+              aria-describedby="email-error email-suggestion"
+            />
+            <p id="email-error" class="field-error" role="alert"></p>
+            <div id="email-suggestion" class="field-suggestion" aria-live="polite" hidden></div>
+          </div>
+
+          <div class="form-group">
+            <label for="perfil">¿Cuál es tu perfil? <span class="required-mark" aria-hidden="true">*</span></label>
+            <select id="perfil" name="perfil" required aria-describedby="perfil-error">
+              <option value="">Selecciona una opción...</option>
+              <option value="paciente">Paciente</option>
+              <option value="medico">Médico</option>
+              <option value="clinica">Administrador de Clínica</option>
+            </select>
+            <p id="perfil-error" class="field-error" role="alert"></p>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="mensaje">¿Qué función te interesa más? <span class="required-mark" aria-hidden="true">*</span></label>
+              <span id="char-count" class="char-count" aria-live="polite">0 / 300</span>
+            </div>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="4"
+              maxlength="300"
+              placeholder="Ej. Busco ubicar clínicas cercanas y recibir resúmenes sencillos de mis reportes médicos..."
+              required
+              aria-describedby="mensaje-hint mensaje-error"
+            ></textarea>
+            <p id="mensaje-hint" class="field-hint">Mínimo 10 caracteres.</p>
+            <p id="mensaje-error" class="field-error" role="alert"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn btn-accent">
+              Solicitar acceso
+            </button>
+            <button type="button" id="reset-btn" class="btn btn-ghost">
+              Limpiar formulario
+            </button>
+          </div>
+        </form>
+
+        <div id="form-success" class="alert alert-success" role="status" tabindex="-1" hidden>
+          <h3>¡Solicitud registrada en Conecta-Salud!</h3>
+          <p>Te enviaremos el acceso a tu correo en menos de 24 horas.</p>
+          <button type="button" id="new-request-btn" class="btn btn-secondary btn-sm">
+            Enviar otra solicitud
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Conecta-Salud. Todos los derechos reservados.</p>
+      <a href="#contenido-principal" class="back-to-top">Volver arriba &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Modal del Chatbot (Función a futuro) -->
+  <div id="chatbot-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="chatbot-modal-title">
+    <div class="modal-box">
+      <div class="modal-star-badge" aria-hidden="true">
+        <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+      </div>
+      <h3 id="chatbot-modal-title">Asistente Chatbot de Conecta-Salud</h3>
+      <p>Esta es una <strong>función a futuro</strong>. Próximamente podrás resolver dudas médicas, ubicar clínicas y consultar tus reportes con nuestro chatbot inteligente.</p>
+      <button type="button" id="btn-close-chatbot" class="btn btn-accent">Salir</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
